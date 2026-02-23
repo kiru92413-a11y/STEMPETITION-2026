@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Tham Vấn Tâm Lý</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content" style="justify-content: space-between;">
+            <h1 style="flex: 10;">📊 Dashboard - Tham Vấn Tâm Lý</h1>
+            <select id="school-filter" style="padding:10px 15px;border-radius:8px;border:2px solid #fff;font-size:14px;background:#fff;color:#1a237e;font-weight:500;cursor:pointer;">
+                <option value="">-- Chọn trường --</option>
+            </select>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-tabs" style="border-bottom: 2px solid #e0e0e0;">
+            <button class="nav-tab active" data-tab="stats">📈 Thống kê</button>
+            <button class="nav-tab" data-tab="surveys">📋 Khảo sát</button>
+            <button class="nav-tab" data-tab="posts">💬 Góc chia sẻ</button>
+            <button class="nav-tab" data-tab="feedback">✉️ Feedback</button>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="section active" id="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card"><h3>TỔNG BÀI CHIA SẺ</h3><div class="stat-value" id="total-posts">0</div></div>
+                <div class="stat-card"><h3>TỔNG FEEDBACK</h3><div class="stat-value" id="total-feedback">0</div></div>
+            </div>
+            <div class="survey-container">
+                <h2 style="font-size:22px;color:#667eea;margin-bottom:20px;">Thống kê tâm trạng</h2>
+                <div id="mood-stats-container"></div>
+            </div>
+        </div>
+
+        <div class="section" id="surveys-section">
+            <div class="survey-container">
+                <h2 style="font-size:22px;color:#667eea;margin-bottom:20px;">Danh sách khảo sát</h2>
+                <div id="surveys-list"></div>
+            </div>
+        </div>
+
+        <div class="section" id="posts-section">
+            <div class="survey-container">
+                <h2 style="font-size:22px;color:#667eea;margin-bottom:20px;">Danh sách bài chia sẻ</h2>
+                <div id="posts-list"></div>
+            </div>
+        </div>
+
+        <div class="section" id="feedback-section">
+            <div class="survey-container">
+                <h2 style="font-size:22px;color:#667eea;margin-bottom:20px;">Danh sách feedback</h2>
+                <div id="feedback-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API = 'api.php';
+        let selectedSchoolId = null;
+
+        fetch(API + '?action=schools').then(r => r.json()).then(d => {
+            if (d.success && d.schools.length > 0) {
+                const select = document.getElementById('school-filter');
+                d.schools.forEach(s => {
+                    const option = document.createElement('option');
+                    option.value = s.id;
+                    option.textContent = s.name;
+                    select.appendChild(option);
+                });
+                selectedSchoolId = d.schools[0].id;
+                select.value = selectedSchoolId;
+                loadAllData();
+            }
+        });
+
+        document.getElementById('school-filter').addEventListener('change', function() {
+            selectedSchoolId = this.value;
+            if (selectedSchoolId) loadAllData();
+        });
+
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const sectionId = this.getAttribute('data-tab') + '-section';
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        function loadAllData() {
+            loadStats();
+            loadSurveys();
+            loadPosts();
+            loadFeedback();
+        }
+
+        function loadStats() {
+            const container = document.getElementById('mood-stats-container');
+            container.innerHTML = '<div style="text-align:center;padding:40px"><div class="loader-spinner"></div>Đang tải...</div>';
+            fetch(API + '?action=stats&school_id=' + selectedSchoolId).then(r => r.json()).then(d => {
+                if (d.success) {
+                    document.getElementById('total-posts').textContent = d.total_posts;
+                    const moods = [{key: 'happy', label: '😊 Vui vẻ'},{key: 'sad', label: '😢 Buồn bã'},{key: 'excited', label: '🎉 Phấn khích'},{key: 'anxious', label: '😰 Lo lắng'},{key: 'calm', label: '😌 Bình thản'}];
+                    let html = '';
+                    moods.forEach(mood => {
+                        const count = d.mood_counts[mood.key] || 0;
+                        const percent = d.mood_percentages[mood.key] || 0;
+                        html += `<div style="margin-bottom:15px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span>${mood.label}</span><span>${count} bài (${percent}%)</span></div><div class="mood-bar"><div class="mood-bar-fill ${mood.key}" style="width:${percent}%">${percent > 5 ? percent + '%' : ''}</div></div></div>`;
+                    });
+                    container.innerHTML = html;
+                }
+            }).catch(e => { console.error(e); container.innerHTML = '<p style="color:#f44336">Không thể tải thống kê</p>'; });
+        }
+
+        function loadSurveys() {
+            const container = document.getElementById('surveys-list');
+            container.innerHTML = '<div style="text-align:center;padding:40px"><div class="loader-spinner"></div>Đang tải...</div>';
+            fetch(API + '?action=get_surveys&school_id=' + selectedSchoolId).then(r => r.json()).then(d => {
+                if (d.success && d.surveys.length > 0) {
+                    let html = '';
+                    d.surveys.forEach(s => {
+                        const emailIcon = s.email ? '✅' : '❌';
+                        const emailText = s.email ? s.email : 'Không yêu cầu';
+                        const viewedBadge = s.is_viewed ? '<span style="background:#28a745;color:white;padding:3px 8px;border-radius:4px;font-size:11px;margin-left:10px">Đã xem</span>' : '<span style="background:#ffc107;color:#000;padding:3px 8px;border-radius:4px;font-size:11px;margin-left:10px">Chưa xem</span>';
+                        const surveyType = s.survey_type === 'dass21' ? 'DASS-21' : 'RADS';
+                        const gender = s.gender === 'male' ? 'Nam' : 'Nữ';
+                        html += `<div class="post-card" onclick="viewSurvey(${s.id})" style="cursor:pointer;border-left:4px solid ${s.is_viewed ? '#28a745' : '#ffc107'}">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                                <strong>${surveyType} | ${gender}</strong>
+                                <span>${s.time_ago}${viewedBadge}</span>
+                            </div>
+                            <div style="color:#666;font-size:14px">Tổng điểm: <strong>${s.total_score}</strong></div>
+                            <div style="color:#666;font-size:14px;margin-top:5px">Email: ${emailIcon} ${emailText}</div>
+                        </div>`;
+                    });
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<p style="text-align:center;color:#999">Chưa có khảo sát nào</p>';
+                }
+            }).catch(e => {
+                console.error(e);
+                container.innerHTML = '<p style="color:#f44336">Không thể tải dữ liệu</p>';
+            });
+        }
+
+        function viewSurvey(id) {
+            fetch(API + '?action=get_survey_detail&id=' + id).then(r => r.json()).then(d => {
+                if (d.success) {
+                    const s = d.survey;
+                    const surveyType = s.survey_type === 'dass21' ? 'DASS-21' : 'RADS';
+                    const gender = s.gender === 'male' ? 'Nam' : 'Nữ';
+                    const questions = s.survey_type === 'dass21' ? [
+                        "Tôi thấy khó mà thoải mái được",
+                        "Tôi bị khô miệng",
+                        "Tôi dường như chẳng có chút cảm xúc tích cực nào",
+                        "Tôi bị rối loạn nhịp thở",
+                        "Tôi thấy khó bắt tay vào công việc",
+                        "Tôi có xu hướng phản ứng thái quá với mọi tình huống",
+                        "Tôi bị ra mồ hôi",
+                        "Tôi thấy mình đang suy nghĩ quá nhiều",
+                        "Tôi lo lắng về những tình huống có thể làm tôi hoảng sợ",
+                        "Tôi thấy mình chẳng có gì để mong đợi cả",
+                        "Tôi thấy bản thân dễ bị kích động",
+                        "Tôi thấy khó thư giãn được",
+                        "Tôi cảm thấy chán nản, thất vọng",
+                        "Tôi không chấp nhận được việc có cái gì đó xen vào cản trở việc tôi đang làm",
+                        "Tôi thấy mình gần như hoảng loạn",
+                        "Tôi không thấy hăng hái với bất kỳ việc gì nữa",
+                        "Tôi cảm thấy mình chẳng đáng làm người",
+                        "Tôi thấy mình khá dễ phật ý, tự ái",
+                        "Tôi nghe thấy rõ tiếng nhịp tim dù chẳng làm việc gì cả",
+                        "Tôi hay sợ vô cớ",
+                        "Tôi thấy cuộc sống vô nghĩa"
+                    ] : [];
+                    
+                    let answersHtml = '<div style="max-height:400px;overflow-y:auto">';
+                    s.answers.forEach((ans, idx) => {
+                        answersHtml += `<div style="padding:10px;margin:5px 0;background:#f5f5f5;border-radius:5px">
+                            <strong>${idx + 1}. ${questions[idx]}</strong>
+                            <div style="margin-top:5px;color:#667eea;font-weight:600">Điểm: ${ans}</div>
+                        </div>`;
+                    });
+                    answersHtml += '</div>';
+                    
+                    const emailInfo = s.email ? `<div style="margin-top:15px;padding:10px;background:#e3f2fd;border-radius:5px"><strong>📧 Email:</strong> ${s.email}</div>` : '<div style="margin-top:15px;color:#999">❌ Học sinh không yêu cầu nhận kết quả</div>';
+                    
+                    const modal = `<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;display:flex;align-items:center;justify-content:center" onclick="this.remove()">
+                        <div style="background:white;padding:30px;border-radius:15px;max-width:800px;max-height:90vh;overflow-y:auto" onclick="event.stopPropagation()">
+                            <h2 style="color:#667eea;margin-bottom:20px">📋 Chi tiết khảo sát ${surveyType}</h2>
+                            <div style="margin-bottom:20px">
+                                <strong>Giới tính:</strong> ${gender}<br>
+                                <strong>Tổng điểm:</strong> ${s.total_score}<br>
+                                <strong>Thời gian:</strong> ${s.created_at}
+                            </div>
+                            <h3 style="margin:20px 0 10px 0">Câu trả lời:</h3>
+                            ${answersHtml}
+                            ${emailInfo}
+                            <button onclick="this.parentElement.parentElement.remove()" style="margin-top:20px;padding:10px 20px;background:#667eea;color:white;border:none;border-radius:5px;cursor:pointer">Đóng</button>
+                        </div>
+                    </div>`;
+                    document.body.insertAdjacentHTML('beforeend', modal);
+                    
+                    if (!s.is_viewed) {
+                        fetch(API + '?action=mark_survey_viewed', {
+                            method: 'POST',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({id: id})
+                        }).then(() => loadSurveys());
+                    }
+                }
+            });
+        }
+
+
+        function loadPosts() {
+            const container = document.getElementById('posts-list');
+            container.innerHTML = '<div style="text-align:center;padding:40px"><div class="loader-spinner"></div>Đang tải...</div>';
+            fetch(API + '?action=posts&limit=50&school_id=' + selectedSchoolId).then(r => r.json()).then(d => {
+                if (d.success && d.posts.length > 0) {
+                    let html = '';
+                    d.posts.forEach(p => {
+                        html += `<div class="post-card"><div class="post-header"><strong>${p.author}</strong><span class="post-time">${p.time_ago}</span></div><div class="post-content">${escapeHtml(p.content)}</div><span class="post-mood ${p.mood}">${p.mood_label}</span></div>`;
+                    });
+                    container.innerHTML = html;
+                } else { container.innerHTML = '<p style="text-align:center;color:#999">Chưa có bài chia sẻ nào</p>'; }
+            }).catch(e => { console.error(e); container.innerHTML = '<p style="color:#f44336">Không thể tải dữ liệu</p>'; });
+        }
+
+        function loadFeedback() {
+            const container = document.getElementById('feedback-list');
+            container.innerHTML = '<div style="text-align:center;padding:40px"><div class="loader-spinner"></div>Đang tải...</div>';
+            fetch(API + '?action=feedbacks&limit=50&school_id=' + selectedSchoolId).then(r => r.json()).then(d => {
+                if (d.success && d.feedbacks.length > 0) {
+                    document.getElementById('total-feedback').textContent = d.feedbacks.length;
+                    let html = '';
+                    d.feedbacks.forEach(fb => {
+                        html += `<div class="post-card"><div class="post-header"><strong>${fb.name}</strong><span class="post-time">${fb.time_ago}</span></div><div class="post-content">${escapeHtml(fb.content)}</div></div>`;
+                    });
+                    container.innerHTML = html;
+                } else { container.innerHTML = '<p style="text-align:center;color:#999">Chưa có feedback nào</p>'; }
+            }).catch(e => { console.error(e); container.innerHTML = '<p style="color:#f44336">Không thể tải dữ liệu</p>'; });
+        }
+
+        function escapeHtml(text) {
+            const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>

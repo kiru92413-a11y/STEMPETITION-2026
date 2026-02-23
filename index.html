@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tham Vấn Tâm Lý Học Đường</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Đang tải trang web...</div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-placeholder">
+                <img class="logo" src="img/Logo_v2.png" alt="">
+            </div>
+            <div class="header-title">
+                <h1>THAM VẤN TÂM LÝ HỌC ĐƯỜNG</h1>
+                <div class="header-subtitle">Đồng hành cùng cảm xúc ❤️</div>
+            </div>
+            <button class="theme-toggle" id="theme-toggle-btn">🌙 Chế độ tối</button>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a class="nav-link active" data-section="home">🏠 Home</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="survey">📋 Khảo sát</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="library">📚 Thư viện</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="sharing">💬 Góc chia sẻ</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="contact">📞 Liên hệ</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="feedback">✉️ Feedback</a></li>
+            </ul>
+            <div class="nav-indicator" id="nav-indicator"></div>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="section-loader" id="section-loader">
+            <div class="section-spinner"></div>
+            <div class="section-loader-text">Đang tải nội dung...</div>
+        </div>
+
+        <div class="content-section active" id="home-section">
+            <div class="home-hero">
+                <h2>Chào mừng đến với Tham Vấn Tâm Lý Học Đường</h2>
+                <p>Đây là không gian an toàn - tôn trọng - thấu hiểu, nơi bạn có thể chia sẻ suy nghĩ, cảm xúc, niềm vui và những điều đang khiến bạn băn khoăn. Chúng tôi luôn sẵn sàng đồng hành và hỗ trợ bạn trên hành trình trưởng thành.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" onclick="navigateToSection('survey')">
+                    <div class="feature-icon">📊</div>
+                    <h3>Khảo Sát Tâm Lý</h3>
+                    <p>Thực hiện các bài khảo sát để giúp nhà trường hiểu rõ hơn về tâm lý và nhu cầu hỗ trợ của bạn.</p>
+                </div>
+                <div class="feature-card" onclick="navigateToSection('library')">
+                    <div class="feature-icon">📖</div>
+                    <h3>Thư Viện Bài Tập</h3>
+                    <p>Khám phá các bài tập giảm căng thẳng, thư giãn và phát triển kỹ năng quản lý cảm xúc.</p>
+                </div>
+                <div class="feature-card" onclick="navigateToSection('sharing')">
+                    <div class="feature-icon">💭</div>
+                    <h3>Góc Chia Sẻ</h3>
+                    <p>Chia sẻ những niềm vui, nỗi buồn và kết nối với cộng đồng học sinh.</p>
+                </div>
+            </div>
+            <div style="margin-top: 60px;">
+                <div class="home-hero">
+                    <h2>Giá Trị Cốt Lõi</h2>
+                    <p style="font-size: 20px; font-weight: 500; margin-bottom: 30px;">"An toàn để chia sẻ, tôn trọng để lắng nghe, thấu hiểu để đồng hành."</p>
+                    <div class="feature-buttons">
+                        <button class="feature-btn safe"><span class="feature-btn-icon">✓</span><span>An toàn</span></button>
+                        <button class="feature-btn respect"><span class="feature-btn-icon">🤝</span><span>Tôn trọng</span></button>
+                        <button class="feature-btn understand"><span class="feature-btn-icon">❤️</span><span>Thấu hiểu</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="survey-section">
+            <div class="survey-container">
+                <div class="survey-intro">
+                    <h2>📋 Khảo Sát Tâm Lý</h2>
+                    <p>Hãy chọn một bài khảo sát phù hợp với tình trạng của bạn</p>
+                </div>
+                <div class="survey-list">
+                    <div class="survey-item" onclick="window.location.href='dass21.html'">
+                        <h3>📊 Khảo sát DASS-21 - Học sinh THPT</h3>
+                        <p>Đánh giá trạng thái trầm cảm, lo âu và căng thẳng • 8 phút</p>
+                    </div>
+                    <div class="survey-item" onclick="alert('Khảo sát RADS đang được phát triển!')">
+                        <h3>📊 Khảo sát RADS - Học sinh THCS</h3>
+                        <p>Đánh giá mức độ trầm cảm ở học sinh trung học cơ sở • 10 phút</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="library-section">
+            <div class="library-container">
+                <div class="library-header">
+                    <h2>📚 Thư Viện Bài Tập Giảm Căng Thẳng</h2>
+                    <p>Khám phá các bài tập giúp bạn thư giãn và cải thiện sức khỏe tinh thần</p>
+                </div>
+                <div class="exercises-grid">
+                    <div class="exercise-card"><h3>🧘‍♀️ Hít thở sâu 4-7-8</h3><p>Kỹ thuật thở giúp giảm lo âu và căng thẳng nhanh chóng. Hít vào đếm 4, giữ 7, thở ra đếm 8.</p><span class="exercise-tag">5 phút</span></div>
+                    <div class="exercise-card"><h3>✍️ Viết nhật ký cảm xúc</h3><p>Ghi chép lại cảm xúc và suy nghĩ của bạn để hiểu rõ hơn về bản thân và quản lý tâm trạng tốt hơn.</p><span class="exercise-tag">10 phút</span></div>
+                    <div class="exercise-card"><h3>🎵 Thiền với âm nhạc</h3><p>Lắng nghe âm nhạc thư giãn và tập trung vào hơi thở để giải tỏa căng thẳng.</p><span class="exercise-tag">15 phút</span></div>
+                    <div class="exercise-card"><h3>🏃‍♂️ Vận động nhẹ nhàng</h3><p>Các bài tập kéo giãn, yoga hoặc đi bộ nhẹ nhàng giúp giải phóng endorphin và cải thiện tâm trạng.</p><span class="exercise-tag">20 phút</span></div>
+                    <div class="exercise-card"><h3>🙏 Thực hành biết ơn</h3><p>Viết ra 3 điều tốt đẹp trong ngày để nuôi dưỡng tư duy tích cực.</p><span class="exercise-tag">5 phút</span></div>
+                    <div class="exercise-card"><h3>🎨 Vẽ tranh tự do</h3><p>Thể hiện cảm xúc qua nghệ thuật, không cần kỹ năng chuyên nghiệp.</p><span class="exercise-tag">15 phút</span></div>
+                    <div class="exercise-card"><h3>🌳 Kết nối với thiên nhiên</h3><p>Ra ngoài trời, quan sát thiên nhiên và hít thở không khí trong lành.</p><span class="exercise-tag">20 phút</span></div>
+                    <div class="exercise-card"><h3>💬 Trò chuyện với bạn bè</h3><p>Chia sẻ cảm xúc với người thân, bạn bè để được lắng nghe và hỗ trợ.</p><span class="exercise-tag">30 phút</span></div>
+                    <div class="exercise-card"><h3>📖 Đọc sách yêu thích</h3><p>Đắm chìm vào câu chuyện để tạm quên đi lo âu và căng thẳng.</p><span class="exercise-tag">25 phút</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="sharing-section">
+            <div class="sharing-container">
+                <div class="sharing-header">
+                    <h2>💬 Góc Chia Sẻ</h2>
+                    <p>Chia sẻ cảm xúc và kết nối với cộng đồng</p>
+                </div>
+                <div class="sharing-form">
+                    <form id="post-form">
+                        <div class="form-group">
+                            <label>Trường của em là</label>
+                            <select id="post-school" required><option value="">-- Chọn trường --</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Hình thức chia sẻ</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="anonymous" value="1" checked> Ẩn danh</label>
+                                <label><input type="radio" name="anonymous" value="0"> Không ẩn danh</label>
+                            </div>
+                        </div>
+                        <div id="student-info" style="display:none;">
+                            <div class="form-group"><label for="student-name">Họ và tên *</label><input type="text" id="student-name" placeholder="Nhập họ và tên..."></div>
+                            <div class="form-group"><label for="student-class">Lớp *</label><input type="text" id="student-class" placeholder="Nhập lớp (VD: 10A1)..."></div>
+                        </div>
+                        <div class="form-group"><label for="post-title">Tiêu đề (tùy chọn)</label><input type="text" id="post-title" placeholder="Nhập tiêu đề..."></div>
+                        <div class="form-group"><label for="post-content">Nội dung chia sẻ *</label><textarea id="post-content" placeholder="Hãy chia sẻ những suy nghĩ, cảm xúc của bạn..." required></textarea></div>
+                        <div class="form-group">
+                            <label for="post-mood">Tâm trạng hiện tại</label>
+                            <select id="post-mood">
+                                <option value="happy">😊 Vui vẻ</option>
+                                <option value="sad">😢 Buồn bã</option>
+                                <option value="excited">🎉 Phấn khích</option>
+                                <option value="anxious">😰 Lo lắng</option>
+                                <option value="calm">😌 Bình thản</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">📤 Chia sẻ</button>
+                    </form>
+                </div>
+                <div class="posts-container" id="posts-container"></div>
+            </div>
+        </div>
+
+        <div class="content-section" id="contact-section">
+            <div class="survey-container">
+                <div class="survey-intro"><h2>📞 Liên Hệ</h2><p>Thông tin liên hệ với cán bộ tư vấn tâm lý</p></div>
+                <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍⚕️</div>
+                        <h3>Cán bộ tư vấn tâm lý</h3>
+                        <p style="margin: 15px 0;"><strong>Thầy</strong> Lâm Văn Long<br><strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8df9e5ece0fbece3e5e2eee9f8e2e3eaebfeeefef9cdeae0ece4e1a3eee2e0">[email&#160;protected]</a><br><strong>Điện thoại:</strong> 0969-078-949</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="feedback-section">
+            <div class="survey-container">
+                <div class="survey-intro"><h2>✉️ Góp Ý & Phản Hồi</h2><p>Ý kiến của bạn giúp chúng tôi cải thiện dịch vụ tốt hơn</p></div>
+                <div class="sharing-form">
+                    <form id="feedback-form">
+                        <div class="form-group"><label>Trường của em là</label><select id="feedback-school" required><option value="">-- Chọn trường --</option></select></div>
+                        <div class="form-group"><label for="feedback-name">Họ và tên (tùy chọn)</label><input type="text" id="feedback-name" placeholder="Nhập họ tên..."></div>
+                        <div class="form-group"><label for="feedback-content">Nội dung góp ý *</label><textarea id="feedback-content" placeholder="Hãy cho chúng tôi biết ý kiến của bạn..." required></textarea></div>
+                        <button type="submit" class="submit-btn">📨 Gửi góp ý</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+const API = 'api.php';
+let schoolId = null;
+
+window.addEventListener('load', function() {
+    schoolId = localStorage.getItem('selected_school_id');
+    if (!schoolId) {
+        window.location.href = 'select_school.html';
+        return;
+    }
+    setTimeout(() => {
+        const loader = document.getElementById('page-loader');
+        if (loader) loader.classList.add('hidden');
+    }, 1000);
+    loadSchools();
+});
+
+function loadSchools() {
+    fetch(API + '?action=schools')
+        .then(r => r.json())
+        .then(d => {
+            if (d.success && d.schools.length > 0) {
+                const ps = document.getElementById('post-school');
+                const fs = document.getElementById('feedback-school');
+                if (ps && fs) {
+                    d.schools.forEach(s => {
+                        const o1 = document.createElement('option');
+                        o1.value = s.id;
+                        o1.textContent = s.name;
+                        if (s.id == schoolId) o1.selected = true;
+                        ps.appendChild(o1);
+                        
+                        const o2 = document.createElement('option');
+                        o2.value = s.id;
+                        o2.textContent = s.name;
+                        if (s.id == schoolId) o2.selected = true;
+                        fs.appendChild(o2);
+                    });
+                }
+            }
+        })
+        .catch(err => console.error('Error loading schools:', err));
+}
+
+const themeBtn = document.getElementById('theme-toggle-btn');
+themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    if (document.body.classList.contains('dark-mode')) {
+        themeBtn.textContent = '☀️ Chế độ sáng';
+        localStorage.setItem('theme', 'dark');
+    } else {
+        themeBtn.textContent = '🌙 Chế độ tối';
+        localStorage.setItem('theme', 'light');
+    }
+});
+
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    themeBtn.textContent = '☀️ Chế độ sáng';
+}
+
+const navLinks = document.querySelectorAll('.nav-link');
+const navIndicator = document.getElementById('nav-indicator');
+const sections = document.querySelectorAll('.content-section');
+
+function updateIndicator(link) {
+    const items = document.querySelectorAll('.nav-item');
+    let left = 0, width = 0;
+    for (let i = 0; i < items.length; i++) {
+        if (items[i].querySelector('.nav-link') === link) {
+            width = items[i].offsetWidth;
+            break;
+        }
+        left += items[i].offsetWidth;
+    }
+    navIndicator.style.width = width + 'px';
+    navIndicator.style.left = left + 'px';
+}
+
+function switchSection(id) {
+    document.getElementById('section-loader').classList.add('active');
+    sections.forEach(s => s.classList.remove('active'));
+    navLinks.forEach(l => l.classList.remove('active'));
+    const link = document.querySelector(`[data-section="${id}"]`);
+    if (link) {
+        link.classList.add('active');
+        updateIndicator(link);
+    }
+    setTimeout(() => {
+        document.getElementById('section-loader').classList.remove('active');
+        const sec = document.getElementById(id + '-section');
+        if (sec) sec.classList.add('active');
+        if (id === 'sharing') loadPosts();
+    }, 300);
+}
+
+function navigateToSection(id) {
+    switchSection(id);
+}
+
+navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        switchSection(this.getAttribute('data-section'));
+    });
+});
+
+setTimeout(() => {
+    const link = document.querySelector('.nav-link.active');
+    if (link) updateIndicator(link);
+}, 100);
+
+window.addEventListener('resize', () => {
+    const link = document.querySelector('.nav-link.active');
+    if (link) updateIndicator(link);
+});
+
+document.querySelectorAll('input[name="anonymous"]').forEach(r => {
+    r.addEventListener('change', function() {
+        const info = document.getElementById('student-info');
+        if (this.value === '0') {
+            info.style.display = 'block';
+            document.getElementById('student-name').required = true;
+            document.getElementById('student-class').required = true;
+        } else {
+            info.style.display = 'none';
+            document.getElementById('student-name').required = false;
+            document.getElementById('student-class').required = false;
+        }
+    });
+});
+
+function loadPosts() {
+    const container = document.getElementById('posts-container');
+    container.innerHTML = '<div style="text-align:center;padding:40px"><div class="section-spinner"></div><p style="color:var(--text-secondary);margin-top:15px">Đang tải...</p></div>';
+    
+    fetch(API + `?action=posts&limit=20&offset=0&school_id=${schoolId}`)
+        .then(r => r.json())
+        .then(d => {
+            if (d.success && d.posts.length > 0) {
+                let html = '';
+                d.posts.forEach(p => {
+                    html += `<div class="post-card"><div class="post-header"><div class="post-avatar">${p.avatar}</div><div class="post-info"><h4>${p.author}</h4><div class="post-time">${p.time_ago}</div></div></div><div class="post-content">${escapeHtml(p.content)}</div><span class="post-mood ${p.mood}">${p.mood_label}</span></div>`;
+                });
+                container.innerHTML = html;
+            } else {
+                container.innerHTML = '<div style="text-align:center;padding:40px"><p style="color:var(--text-secondary)">Chưa có bài chia sẻ nào. Hãy là người đầu tiên! 💭</p></div>';
+            }
+        })
+        .catch(e => {
+            console.error('Error loading posts:', e);
+            container.innerHTML = '<div style="text-align:center;padding:40px"><p style="color:#f44336">Không thể tải bài chia sẻ.</p></div>';
+        });
+}
+
+function escapeHtml(text) {
+    const map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'};
+    return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+document.getElementById('post-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const sid = document.getElementById('post-school').value;
+    const anon = document.querySelector('input[name="anonymous"]:checked').value;
+    const title = document.getElementById('post-title').value.trim();
+    const content = document.getElementById('post-content').value.trim();
+    const mood = document.getElementById('post-mood').value;
+    
+    if (!sid) { alert('Vui lòng chọn trường'); return; }
+    if (content.length < 10) { alert('Nội dung phải có ít nhất 10 ký tự'); return; }
+    if (content.length > 5000) { alert('Nội dung quá dài'); return; }
+    
+    const data = {school_id: parseInt(sid), is_anonymous: parseInt(anon), title, content, mood};
+    
+    if (anon === '0') {
+        const name = document.getElementById('student-name').value.trim();
+        const cls = document.getElementById('student-class').value.trim();
+        if (!name || !cls) { alert('Vui lòng điền đầy đủ thông tin'); return; }
+        data.student_name = name;
+        data.student_class = cls;
+    }
+    
+    const btn = this.querySelector('.submit-btn');
+    const orig = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '⏳ Đang gửi...';
+    
+    fetch(API + '?action=submit_post', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(d => {
+        if (d.success) {
+            this.reset();
+            document.getElementById('student-info').style.display = 'none';
+            document.querySelector('input[name="anonymous"][value="1"]').checked = true;
+            document.getElementById('post-school').value = schoolId;
+            alert('✅ ' + d.message);
+            loadPosts();
+        } else {
+            alert('❌ ' + (d.message || 'Lỗi'));
+        }
+    })
+    .catch(e => {
+        console.error('Error submitting post:', e);
+        alert('❌ Không thể gửi');
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.textContent = orig;
+    });
+});
+
+document.getElementById('feedback-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const sid = document.getElementById('feedback-school').value;
+    const name = document.getElementById('feedback-name').value.trim();
+    const content = document.getElementById('feedback-content').value.trim();
+    
+    if (!sid) { alert('Vui lòng chọn trường'); return; }
+    if (content.length < 10) { alert('Nội dung phải có ít nhất 10 ký tự'); return; }
+    
+    const btn = this.querySelector('.submit-btn');
+    const orig = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '⏳ Đang gửi...';
+    
+    fetch(API + '?action=submit_feedback', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({school_id: parseInt(sid), name: name || null, content})
+    })
+    .then(r => r.json())
+    .then(d => {
+        if (d.success) {
+            this.reset();
+            document.getElementById('feedback-school').value = schoolId;
+            alert('✅ ' + d.message);
+        } else {
+            alert('❌ ' + (d.message || 'Lỗi'));
+        }
+    })
+
+    .catch(e => {
+        console.error('Error submitting feedback:', e);
+        alert('❌ Không thể gửi');
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.textContent = orig;
+    });
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khảo sát DASS-21</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .survey-form { max-width: 800px; margin: 40px auto; padding: 20px; }
+        .survey-question { background: var(--bg-secondary); padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 10px var(--shadow); }
+        .survey-question h3 { color: var(--text-primary); margin-bottom: 15px; font-size: 16px; line-height: 1.6; }
+        .radio-options { display: flex; gap: 30px; flex-wrap: wrap; }
+        .radio-option { display: flex; align-items: center; gap: 8px; }
+        .radio-option input[type="radio"] { width: 20px; height: 20px; cursor: pointer; }
+        .radio-option label { cursor: pointer; font-size: 16px; font-weight: 500; }
+        .submit-survey-btn { width: 100%; padding: 15px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: 600; cursor: pointer; margin-top: 20px; transition: all 0.3s; }
+        .submit-survey-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; padding: 40px; border-radius: 15px; max-width: 500px; text-align: center; }
+        .modal-content h2 { margin-bottom: 20px; color: #667eea; }
+        .modal-content p { margin-bottom: 30px; font-size: 16px; }
+        .modal-buttons { display: flex; gap: 15px; }
+        .modal-btn { flex: 1; padding: 12px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: 500; }
+        .modal-btn-no { background: #ccc; }
+        .modal-btn-yes { background: #667eea; color: white; }
+        .email-input { width: 100%; padding: 12px; border: 2px solid #667eea; border-radius: 8px; margin-bottom: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div id="page-loader"><div class="loader-spinner"></div><div class="loader-text">Đang tải...</div></div>
+
+    <header>
+        <div class="header-content">
+            <div class="header-title">
+                <h1>KHẢO SÁT DASS-21</h1>
+                <div class="header-subtitle">Đánh giá trạng thái tâm lý</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="survey-form">
+        <div class="survey-container">
+            <div class="survey-intro">
+                <h2>📋 Khảo sát DASS-21 - Học sinh THPT</h2>
+                <p>Thang điểm: <strong>0</strong> = Không đúng, <strong>1</strong> = Đúng một phần, <strong>2</strong> = Đúng phần lớn, <strong>3</strong> = Hoàn toàn đúng</p>
+            </div>
+
+            <form id="dass21-form">
+                <div class="survey-question">
+                    <label><strong>Giới tính *</strong></label>
+                    <div class="radio-options" style="margin-top: 10px;">
+                        <div class="radio-option"><input type="radio" name="gender" value="male" required> <label>Nam</label></div>
+                        <div class="radio-option"><input type="radio" name="gender" value="female" required> <label>Nữ</label></div>
+                    </div>
+                </div>
+
+                <div class="survey-question"><h3>1. Tôi thấy khó mà thoải mái được</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q1" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q1" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q1" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q1" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>2. Tôi bị khô miệng</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q2" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q2" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q2" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q2" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>3. Tôi dường như chẳng có chút cảm xúc tích cực nào</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q3" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q3" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q3" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q3" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>4. Tôi bị rối loạn nhịp thở (thở gấp, khó thở dù chẳng làm việc gì nặng)</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q4" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q4" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q4" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q4" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>5. Tôi thấy khó bắt tay vào công việc</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q5" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q5" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q5" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q5" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>6. Tôi có xu hướng phản ứng thái quá với mọi tình huống</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q6" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q6" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q6" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q6" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>7. Tôi bị ra mồ hôi (chẳng hạn như mồ hôi tay...)</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q7" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q7" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q7" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q7" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>8. Tôi thấy mình đang suy nghĩ quá nhiều</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q8" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q8" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q8" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q8" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>9. Tôi lo lắng về những tình huống có thể làm tôi hoảng sợ hoặc biến tôi thành trò cười</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q9" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q9" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q9" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q9" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>10. Tôi thấy mình chẳng có gì để mong đợi cả</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q10" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q10" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q10" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q10" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>11. Tôi thấy bản thân dễ bị kích động</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q11" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q11" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q11" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q11" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>12. Tôi thấy khó thư giãn được</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q12" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q12" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q12" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q12" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>13. Tôi cảm thấy chán nản, thất vọng</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q13" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q13" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q13" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q13" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>14. Tôi không chấp nhận được việc có cái gì đó xen vào cản trở việc tôi đang làm</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q14" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q14" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q14" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q14" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>15. Tôi thấy mình gần như hoảng loạn</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q15" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q15" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q15" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q15" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>16. Tôi không thấy hăng hái với bất kỳ việc gì nữa</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q16" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q16" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q16" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q16" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>17. Tôi cảm thấy mình chẳng đáng làm người</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q17" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q17" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q17" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q17" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>18. Tôi thấy mình khá dễ phật ý, tự ái</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q18" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q18" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q18" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q18" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>19. Tôi nghe thấy rõ tiếng nhịp tim dù chẳng làm việc gì cả</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q19" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q19" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q19" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q19" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>20. Tôi hay sợ vô cớ</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q20" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q20" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q20" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q20" value="3" required> <label>3</label></div></div></div>
+                <div class="survey-question"><h3>21. Tôi thấy cuộc sống vô nghĩa</h3><div class="radio-options"><div class="radio-option"><input type="radio" name="q21" value="0" required> <label>0</label></div><div class="radio-option"><input type="radio" name="q21" value="1" required> <label>1</label></div><div class="radio-option"><input type="radio" name="q21" value="2" required> <label>2</label></div><div class="radio-option"><input type="radio" name="q21" value="3" required> <label>3</label></div></div></div>
+
+                <button type="submit" class="submit-survey-btn">📤 Nộp bài</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="result-modal">
+        <div class="modal-content">
+            <h2>✅ Hoàn thành!</h2>
+            <p>Cảm ơn bạn đã hoàn thành khảo sát.<br>Bạn có muốn nhận kết quả khảo sát qua email không?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-no" onclick="finishSurvey(false)">Không</button>
+                <button class="modal-btn modal-btn-yes" onclick="showEmailInput()">Có, nhận kết quả</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="email-modal">
+        <div class="modal-content">
+            <h2>📧 Nhập Email</h2>
+            <p>Vui lòng nhập email để nhận kết quả khảo sát</p>
+            <input type="email" id="email-input" class="email-input" placeholder="email@example.com" required>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-no" onclick="hideEmailInput()">Quay lại</button>
+                <button class="modal-btn modal-btn-yes" onclick="finishSurvey(true)">Gửi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API = 'api.php';
+        let schoolId = null;
+        let surveyData = null;
+        window.addEventListener('load', function() {
+            schoolId = localStorage.getItem('selected_school_id');
+            if (!schoolId) {
+                alert('Vui lòng chọn trường trước');
+                window.location.href = 'select_school.html';
+                return;
+            }
+            setTimeout(() => document.getElementById('page-loader').classList.add('hidden'), 500);
+        });
+        document.getElementById('dass21-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const gender = formData.get('gender');
+            const answers = [];
+            for (let i = 1; i <= 21; i++) {
+                answers.push(parseInt(formData.get('q' + i)));
+            }
+            surveyData = {
+                school_id: parseInt(schoolId),
+                survey_type: 'dass21',
+                gender: gender,
+                answers: answers
+            };
+            document.getElementById('result-modal').classList.add('active');
+        });
+        function showEmailInput() {
+            document.getElementById('result-modal').classList.remove('active');
+            document.getElementById('email-modal').classList.add('active');
+        }
+        function hideEmailInput() {
+            document.getElementById('email-modal').classList.remove('active');
+            document.getElementById('result-modal').classList.add('active');
+        }
+        function finishSurvey(needEmail) {
+            if (needEmail) {
+                const email = document.getElementById('email-input').value.trim();
+                if (!email || !email.includes('@')) {
+                    alert('Vui lòng nhập email hợp lệ');
+                    return;
+                }
+                surveyData.email = email;
+            }
+            fetch(API + '?action=submit_survey', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(surveyData)
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.success) {
+                    alert('✅ Đã lưu kết quả!');
+                    window.location.href = 'index.html';
+                } else {
+                    alert('❌ Lỗi: ' + (d.message || 'Không thể lưu'));
+                }
+            })
+            .catch(e => {
+                console.error(e);
+                alert('❌ Lỗi kết nối');
+            });
+        }
+    </script>
+</body>
+</html>

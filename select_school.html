@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn Trường - Tham Vấn Tâm Lý</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+        }
+        h1 {
+            color: #1a237e;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #5c6bc0;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        select {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 30px 20px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">TL</div>
+        <h1>Chào mừng đến với<br>Tham Vấn Tâm Lý Học Đường</h1>
+        <p>Vui lòng chọn trường của bạn để tiếp tục</p>
+        
+        <select id="school-select">
+            <option value="">-- Chọn trường --</option>
+        </select>
+        
+        <button id="continue-btn" disabled>Tiếp tục</button>
+    </div>
+
+    <script>
+        const API = 'api.php';
+        
+        fetch(API + '?action=schools')
+            .then(r => {
+                console.log('Response status:', r.status);
+                return r.json();
+            })
+            .then(d => {
+                console.log('Data:', d);
+                if (d.success && d.schools && d.schools.length > 0) {
+                    const select = document.getElementById('school-select');
+                    d.schools.forEach(s => {
+                        const option = document.createElement('option');
+                        option.value = s.id;
+                        option.textContent = s.name;
+                        select.appendChild(option);
+                    });
+                } else {
+                    alert('Không có trường nào trong database. Vui lòng kiểm tra lại SQL.');
+                }
+            })
+            .catch(e => {
+                console.error('Error:', e);
+                alert('Lỗi API: ' + e.message + '. Kiểm tra Console (F12) để xem chi tiết.');
+            });
+
+        document.getElementById('school-select').addEventListener('change', function() {
+            document.getElementById('continue-btn').disabled = !this.value;
+        });
+
+        document.getElementById('continue-btn').addEventListener('click', function() {
+            const schoolId = document.getElementById('school-select').value;
+            if (schoolId) {
+                localStorage.setItem('selected_school_id', schoolId);
+                const schoolName = document.getElementById('school-select').options[document.getElementById('school-select').selectedIndex].text;
+                localStorage.setItem('selected_school_name', schoolName);
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
